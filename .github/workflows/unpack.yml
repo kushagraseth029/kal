@@ -1,0 +1,21 @@
+name: Unpack Kal
+on:
+  push:
+    paths: ['.github/workflows/unpack.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          unzip -o Kal.zip
+          rm Kal.zip
+          git config user.name "Kushagra Seth"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Kal files"
+          git push
